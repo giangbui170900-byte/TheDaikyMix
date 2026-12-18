@@ -638,7 +638,7 @@ export default function App() {
           </a>
 
           <a
-            href="/supplier-rfq.html"
+            href="./supplier-rfq.html"
             className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg border border-[#0F172A]/20 bg-[#FFFFFF] text-xs font-bold text-[#0F172A] hover:border-[#0F172A] transition-colors"
           >
             <span className="inline-flex items-center gap-2 truncate">

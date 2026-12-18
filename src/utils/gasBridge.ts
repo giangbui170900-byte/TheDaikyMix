@@ -42,7 +42,7 @@ export function getShopPageUrl(): string {
   if (isRunningInGas() && appUrl) {
     return `${appUrl}?page=shop`;
   }
-  return '/shop-manager.html';
+  return './shop-manager.html';
 }
 
 export function getStudioPageUrl(): string {
@@ -50,7 +50,7 @@ export function getStudioPageUrl(): string {
   if (isRunningInGas() && appUrl) {
     return `${appUrl}?page=studio`;
   }
-  return '/';
+  return './';
 }
 
 export function getStorefrontPageUrl(): string {
@@ -58,7 +58,7 @@ export function getStorefrontPageUrl(): string {
   if (isRunningInGas() && appUrl) {
     return `${appUrl}?page=store`;
   }
-  return '/storefront.html';
+  return './storefront.html';
 }
 
 export function getGrowthOsPageUrl(): string {
@@ -66,25 +66,28 @@ export function getGrowthOsPageUrl(): string {
   if (isRunningInGas() && appUrl) {
     return `${appUrl}?page=growth`;
   }
-  return '/growth-os.html';
+  return './growth-os.html';
 }
 
 export function getProductReportPageUrl(): string {
-  return '/product-report.html';
+  return './product-report.html';
 }
 
 export function getTechnicalManualPageUrl(): string {
-  return '/technical-manual.html';
+  return './technical-manual.html';
 }
 
 export function getAiWorkforcePageUrl(): string {
-  return '/ai-workforce.html';
+  return './ai-workforce.html';
 }
 
 export function resolveAssetSrc(path: string): string {
   if (!path) return path;
   if (typeof window !== 'undefined' && window.__TDM_ASSETS__?.[path]) {
     return window.__TDM_ASSETS__[path];
+  }
+  if (path.startsWith('/src/assets/')) {
+    return path.slice(1);
   }
   return path;
 }

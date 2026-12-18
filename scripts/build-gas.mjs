@@ -24,7 +24,7 @@ function extractCssFromHtml(htmlPath) {
   ];
   return hrefMatches
     .map((m) => {
-      const rel = m[1].replace(/^\//, '');
+      const rel = m[1].replace(/^\.?\/+/, '');
       const full = path.join(distDir, rel);
       return fs.existsSync(full) ? fs.readFileSync(full, 'utf8') : '';
     })
