@@ -1,0 +1,362 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Trusted administrator account verified via email and admin registry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt", "updatedAt"]
+    },
+    "Workspace": {
+      "title": "Workspace",
+      "description": "Central THE DAIKY MIX workspace containing Brand DNA, Red Threshold config, and sync metadata.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "activeProductId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "brandDna": { "type": "object" },
+        "redThresholds": { "type": "object" },
+        "autoEngineConfig": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "activeProductId", "brandDna", "redThresholds", "autoEngineConfig", "createdAt", "updatedAt"]
+    },
+    "ProductWorkspace": {
+      "title": "ProductWorkspace",
+      "description": "Dynamic per-product workspace holding Product Profile, Product DNA, pricing, BOM, research, competitors, roadmap, and QC state.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "sku": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["research", "active", "paused", "archived", "discontinued"] },
+        "dimensions": { "type": "string", "maxLength": 120 },
+        "supplierSummary": { "type": "string", "maxLength": 200 },
+        "costPrice": { "type": "number" },
+        "sellingPrice": { "type": "number" },
+        "competitorPriceRange": { "type": "string", "maxLength": 120 },
+        "minStock": { "type": "number" },
+        "initialStock": { "type": "number" },
+        "productDna": { "type": "object" },
+        "financeConfig": { "type": "object" },
+        "bomItems": { "type": "array" },
+        "budgetLines": { "type": "array" },
+        "competitors": { "type": "array" },
+        "highlights": { "type": "array" },
+        "qcState": { "type": "object" },
+        "roadmapDone": { "type": "object" },
+        "roadmapNotes": { "type": "object" },
+        "roadmapCustomTasks": { "type": "array" },
+        "coverImage": { "type": "string", "maxLength": 200000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "workspaceId", "sku", "name", "category", "status", "costPrice", "sellingPrice", "productDna", "financeConfig", "bomItems", "budgetLines", "createdAt", "updatedAt"]
+    },
+    "SupplierEntry": {
+      "title": "SupplierEntry",
+      "description": "1688 and Vietnam supplier directory entry with full CRUD attributes.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "material": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "channelType": { "type": "string", "enum": ["1688", "vn", "hybrid"] },
+        "channelDetail": { "type": "string", "maxLength": 300 },
+        "region": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 120 },
+        "keywordOrContact": { "type": "string", "maxLength": 240 },
+        "moq": { "type": "string", "maxLength": 120 },
+        "unitPriceRange": { "type": "string", "maxLength": 160 },
+        "shippingMethod": { "type": "string", "maxLength": 160 },
+        "leadTime": { "type": "string", "maxLength": 120 },
+        "oemSupport": { "type": "boolean" },
+        "qualityRating": { "type": "string", "maxLength": 64 },
+        "verificationStatus": { "type": "string", "enum": ["verified_quote", "estimated", "sample_ordered"] },
+        "riskNote": { "type": "string", "maxLength": 500 },
+        "productSkus": { "type": "array" },
+        "targetImageUrl": { "type": "string", "maxLength": 200000 },
+        "techSpecs": { "type": "string", "maxLength": 2000 },
+        "variants": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "workspaceId", "name", "material", "channelType", "verificationStatus", "createdAt", "updatedAt"]
+    },
+    "DiscoveryIdea": {
+      "title": "DiscoveryIdea",
+      "description": "Product discovery & seasonal campaign idea across charms, driftwood, moss art, and gift collections.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "niche": { "type": "string", "maxLength": 100 },
+        "seasonTag": { "type": "string", "maxLength": 100 },
+        "targetPriceVnd": { "type": "number" },
+        "estimatedCostVnd": { "type": "number" },
+        "demandScore": { "type": "number" },
+        "summary": { "type": "string", "maxLength": 800 },
+        "suggestedMaterials": { "type": "array" },
+        "status": { "type": "string", "enum": ["idea", "validated", "converted", "archived"] },
+        "linkedProductId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "workspaceId", "title", "niche", "seasonTag", "status", "createdAt", "updatedAt"]
+    },
+    "ContentLibraryItem": {
+      "title": "ContentLibraryItem",
+      "description": "Generated design asset or auto-content marketing image/video item tied to productId and campaignId.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "campaignId": { "type": "string", "maxLength": 128 },
+        "sourceModule": { "type": "string", "enum": ["design_studio", "auto_engine"] },
+        "mediaType": { "type": "string", "enum": ["image", "video", "packaging_concept"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 220 },
+        "topic": { "type": "string", "maxLength": 240 },
+        "hook": { "type": "string", "maxLength": 400 },
+        "script": { "type": "string", "maxLength": 4000 },
+        "caption": { "type": "string", "maxLength": 1200 },
+        "cta": { "type": "string", "maxLength": 240 },
+        "hashtags": { "type": "string", "maxLength": 400 },
+        "channel": { "type": "string", "maxLength": 100 },
+        "conceptHash": { "type": "string", "maxLength": 128 },
+        "feasibilityNote": { "type": "string", "maxLength": 600 },
+        "previewDataUrl": { "type": "string", "maxLength": 200000 },
+        "status": { "type": "string", "enum": ["draft", "pending_approval", "approved", "published_queued", "rejected"] },
+        "scheduledDate": { "type": "string", "maxLength": 32 },
+        "metrics": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "workspaceId", "productId", "sourceModule", "mediaType", "title", "status", "createdAt", "updatedAt"]
+    },
+    "StoreMockup": {
+      "title": "StoreMockup",
+      "description": "Shopee / TikTok Shop simulated storefront & PDP mockup bound to productId.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "platform": { "type": "string", "enum": ["shopee", "tiktok_shop"] },
+        "conceptName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "shopName": { "type": "string", "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 200 },
+        "palette": { "type": "object" },
+        "categories": { "type": "array" },
+        "pdpTitle": { "type": "string", "maxLength": 240 },
+        "pdpHighlights": { "type": "array" },
+        "variants": { "type": "array" },
+        "specRows": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "workspaceId", "productId", "platform", "conceptName", "createdAt", "updatedAt"]
+    },
+    "RiskItem": {
+      "title": "RiskItem",
+      "description": "Business, sourcing, financial, or operational risk register entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "category": { "type": "string", "enum": ["sourcing", "finance", "logistics", "quality", "marketing", "schedule"] },
+        "probability": { "type": "number" },
+        "impact": { "type": "number" },
+        "priorityScore": { "type": "number" },
+        "mitigation": { "type": "string", "maxLength": 1000 },
+        "ownerName": { "type": "string", "maxLength": 100 },
+        "status": { "type": "string", "enum": ["open", "mitigating", "resolved", "escalated"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "workspaceId", "title", "category", "probability", "impact", "priorityScore", "status", "createdAt", "updatedAt"]
+    },
+    "ImprovementItem": {
+      "title": "ImprovementItem",
+      "description": "Continuous improvement PDCA log entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "issue": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "rootCause": { "type": "string", "maxLength": 600 },
+        "proposal": { "type": "string", "maxLength": 600 },
+        "actions": { "type": "string", "maxLength": 800 },
+        "kpiTarget": { "type": "string", "maxLength": 200 },
+        "outcome": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["identified", "in_progress", "verified", "closed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "workspaceId", "issue", "status", "createdAt", "updatedAt"]
+    },
+    "ShopProduct": {
+      "title": "ShopProduct",
+      "description": "Shop Manager SKU inventory item synced real-time.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "sku": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "category": { "type": "string", "maxLength": 120 },
+        "supplier": { "type": "string", "maxLength": 160 },
+        "cost_price": { "type": "number" },
+        "selling_price": { "type": "number" },
+        "min_stock": { "type": "number" },
+        "stock": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "workspaceId", "sku", "name", "cost_price", "selling_price", "min_stock", "stock", "createdAt", "updatedAt"]
+    },
+    "ShopOrder": {
+      "title": "ShopOrder",
+      "description": "Shop Manager customer order synced real-time.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "order_code": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "order_date": { "type": "string", "minLength": 8, "maxLength": 32 },
+        "customer": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "sku": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "product_name": { "type": "string", "maxLength": 200 },
+        "quantity": { "type": "number" },
+        "unit_price": { "type": "number" },
+        "total_amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["new", "confirmed", "design", "production", "received", "packing", "shipped", "completed", "cancelled", "returned"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "workspaceId", "order_code", "order_date", "customer", "sku", "quantity", "unit_price", "total_amount", "status", "createdAt", "updatedAt"]
+    },
+    "ShopFinance": {
+      "title": "ShopFinance",
+      "description": "Shop Manager income/expense ledger entry synced real-time.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "type": { "type": "string", "enum": ["INCOME", "EXPENSE"] },
+        "category": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "amount": { "type": "number" },
+        "transaction_date": { "type": "string", "minLength": 8, "maxLength": 32 },
+        "note": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "workspaceId", "type", "category", "amount", "transaction_date", "createdAt", "updatedAt"]
+    },
+    "ShopSetting": {
+      "title": "ShopSetting",
+      "description": "Shop Manager customization settings (dropdowns, custom stickers, logo/avatar, sheet URL).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "settingKey": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "value": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "workspaceId", "settingKey", "value", "createdAt", "updatedAt"]
+    },
+    "SystemLog": {
+      "title": "SystemLog",
+      "description": "Audit, AI engine run, API cost, sync, and error logs.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "level": { "type": "string", "enum": ["info", "warn", "error"] },
+        "module": { "type": "string", "maxLength": 80 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "estimatedCostVnd": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "workspaceId", "level", "module", "message", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin accounts authorized for the primary THE DAIKY MIX workspace."
+    },
+    "/workspaces/{workspaceId}": {
+      "schema": { "$ref": "#/entities/Workspace" },
+      "description": "Workspace configuration, Brand DNA, Red Thresholds, and Auto Content Engine settings."
+    },
+    "/workspaces/{workspaceId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/ProductWorkspace" },
+      "description": "Multi-product workspaces keyed by productId."
+    },
+    "/workspaces/{workspaceId}/suppliers/{supplierId}": {
+      "schema": { "$ref": "#/entities/SupplierEntry" },
+      "description": "1688 and Vietnam supplier directory entries."
+    },
+    "/workspaces/{workspaceId}/discoveries/{ideaId}": {
+      "schema": { "$ref": "#/entities/DiscoveryIdea" },
+      "description": "Product discovery & seasonal campaign ideas."
+    },
+    "/workspaces/{workspaceId}/contentItems/{contentId}": {
+      "schema": { "$ref": "#/entities/ContentLibraryItem" },
+      "description": "Creative assets and auto-generated daily marketing content."
+    },
+    "/workspaces/{workspaceId}/storeMockups/{mockupId}": {
+      "schema": { "$ref": "#/entities/StoreMockup" },
+      "description": "Shopee and TikTok Shop simulated storefront mockups."
+    },
+    "/workspaces/{workspaceId}/risks/{riskId}": {
+      "schema": { "$ref": "#/entities/RiskItem" },
+      "description": "Risk management register."
+    },
+    "/workspaces/{workspaceId}/improvements/{improvementId}": {
+      "schema": { "$ref": "#/entities/ImprovementItem" },
+      "description": "Continuous improvement PDCA log."
+    },
+    "/workspaces/{workspaceId}/shopProducts/{skuId}": {
+      "schema": { "$ref": "#/entities/ShopProduct" },
+      "description": "Shop Manager SKU inventory synchronized across Studio & Shop."
+    },
+    "/workspaces/{workspaceId}/shopOrders/{orderId}": {
+      "schema": { "$ref": "#/entities/ShopOrder" },
+      "description": "Shop Manager order records."
+    },
+    "/workspaces/{workspaceId}/shopFinance/{financeId}": {
+      "schema": { "$ref": "#/entities/ShopFinance" },
+      "description": "Shop Manager cashflow & finance ledger."
+    },
+    "/workspaces/{workspaceId}/shopSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/ShopSetting" },
+      "description": "Shop Manager custom stickers, logo, avatar, and quick-select presets."
+    },
+    "/workspaces/{workspaceId}/systemLogs/{logId}": {
+      "schema": { "$ref": "#/entities/SystemLog" },
+      "description": "Real-time sync, AI engine job, and error logs."
+    }
+  }
+}

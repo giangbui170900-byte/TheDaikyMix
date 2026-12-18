@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix The Daily MIX SMART SHOP",
+  "description": "Hệ thống quản lý sản phẩm, tồn kho, đơn hàng và tài chính cho THE DAIKY MIX SMART SHOP.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

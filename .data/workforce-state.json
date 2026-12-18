@@ -1,0 +1,238 @@
+{
+  "version": 1,
+  "lastCycleAt": "2026-12-18T08:16:50.985Z",
+  "lastCycleId": "cyc_1797581810985",
+  "lastDirective": "Quét toàn bộ tồn kho, đơn hàng, tin nhắn khách và đề xuất ưu tiên trong 24h cho THE DAIKY MIX.",
+  "agents": [
+    {
+      "id": "agent-chief-orchestrator",
+      "department": "chief_orchestrator",
+      "name": "Chief Orchestrator AI",
+      "roleTitle": "Giám đốc AI Điều phối & Phân công việc",
+      "mission": "Tiếp nhận chỉ thị chủ shop, phân rã nhiệm vụ cho 4 phòng ban AI, điều phối phối hợp chéo và quyết định tạo Sub-Agent chuyên biệt khi có biến động.",
+      "isCore": true,
+      "isSpawned": false,
+      "status": "idle",
+      "currentTask": "Quét toàn diện trạng thái shop và phân bổ nguồn lực xử lý tin nhắn khách hàng.",
+      "kpiFocus": "Tốc độ điều phối · Không bỏ sót đơn/kho/rủi ro",
+      "lastActiveAt": "2026-12-18T08:16:50.985Z",
+      "completedTasksCount": 1
+    },
+    {
+      "id": "agent-orders-inventory",
+      "department": "orders_inventory",
+      "name": "Ops & Inventory AI",
+      "roleTitle": "AI Đơn hàng, Tồn kho & Nhắc nhập hàng",
+      "mission": "Giám sát đơn hàng mới từ Website/sàn, theo dõi mức giữ chỗ tồn kho (reserved), phát hiện SKU chạm ngưỡng min_stock và lập đề xuất nhập hàng.",
+      "isCore": true,
+      "isSpawned": false,
+      "status": "idle",
+      "currentTask": "Kiểm tra ngưỡng tồn kho và trạng thái sản phẩm.",
+      "kpiFocus": "0 SKU đứt hàng · Xử lý đơn mới < 2h",
+      "lastActiveAt": "2026-12-18T08:16:50.985Z",
+      "completedTasksCount": 1
+    },
+    {
+      "id": "agent-cskh-returns",
+      "department": "cskh_returns",
+      "name": "Care & Returns AI",
+      "roleTitle": "AI CSKH, Tin nhắn & Xử lý đổi trả",
+      "mission": "Phân loại tin nhắn khách hàng, soạn phản hồi chuẩn giọng điệu THE DAIKY MIX, kiểm tra ca vỡ kính/bảo hành 24h hoặc khắc tên laser và đề xuất hướng xử lý.",
+      "isCore": true,
+      "isSpawned": false,
+      "status": "waiting_approval",
+      "currentTask": "Phản hồi khách hàng Minh Anh về thời gian khắc tên và vận chuyển LumiCube Pro 12cm.",
+      "kpiFocus": "Tỷ lệ hài lòng cao · Hạn chế hoàn hàng",
+      "lastActiveAt": "2026-12-18T08:16:50.985Z",
+      "completedTasksCount": 1
+    },
+    {
+      "id": "agent-content-pricing-ads",
+      "department": "content_pricing_ads",
+      "name": "Growth & Pricing AI",
+      "roleTitle": "AI Content, Định giá & Quảng cáo",
+      "mission": "Đánh giá hiệu suất Storefront (lượt xem, thêm giỏ, tỷ lệ chốt đơn), đề xuất điều chỉnh giá bán bảo vệ biên lãi và tạo hook/angle video TikTok/Reels.",
+      "isCore": true,
+      "isSpawned": false,
+      "status": "idle",
+      "currentTask": "Theo dõi tỷ lệ chuyển đổi Storefront và biên giá bán.",
+      "kpiFocus": "Biên gộp >= 42% · Tối ưu chuyển đổi Storefront",
+      "lastActiveAt": "2026-12-18T08:16:50.985Z",
+      "completedTasksCount": 1
+    },
+    {
+      "id": "agent-finance-reporting",
+      "department": "finance_reporting",
+      "name": "Finance & P&L AI",
+      "roleTitle": "AI Tài chính, Lợi nhuận & Báo cáo tự động",
+      "mission": "Tổng hợp doanh thu thực thu, chi phí vốn/nhập hàng/ads, kiểm tra chênh lệch đối soát chuyển khoản và xuất báo cáo điều hành cho chủ shop.",
+      "isCore": true,
+      "isSpawned": false,
+      "status": "idle",
+      "currentTask": "Sẵn sàng đối soát thu chi và xuất báo cáo P&L.",
+      "kpiFocus": "Dòng tiền dương · Đối soát minh bạch 100%",
+      "lastActiveAt": "2026-12-18T08:16:50.985Z",
+      "completedTasksCount": 1
+    },
+    {
+      "id": "sub_cyc_1797581810985_0",
+      "department": "cskh_returns",
+      "name": "Sub-Agent CSKH LumiCube",
+      "roleTitle": "Chuyên gia xử lý đơn hàng quà tặng tùy chỉnh",
+      "mission": "Giải đáp tin nhắn khách hàng Minh Anh (TikTok) về thời gian hoàn thiện khắc tên và vận chuyển.",
+      "isCore": false,
+      "isSpawned": true,
+      "parentAgentId": "agent-cskh-returns",
+      "spawnReason": "Khách hàng hỏi gấp về tiến độ khắc tên cho SKU TDM-CUBE-12-PRO.",
+      "status": "active_subagent",
+      "currentTask": "Soạn thảo phản hồi về khả năng đáp ứng tiến độ trước thứ 6.",
+      "kpiFocus": "Tỷ lệ phản hồi nhanh và giữ chân khách hàng.",
+      "lastActiveAt": "2026-12-18T08:16:50.985Z",
+      "completedTasksCount": 1
+    }
+  ],
+  "eventLogs": [
+    {
+      "id": "evt_ask_1797582220616",
+      "cycleId": "direct_ask",
+      "eventType": "DIRECT_ASK",
+      "fromAgentId": "agent-orders-inventory",
+      "fromAgentName": "Ops & Inventory AI",
+      "toAgentName": "Chủ shop",
+      "department": "orders_inventory",
+      "summary": "Trao đổi trực tiếp với Ops & Inventory AI",
+      "detail": "Báo cáo ngắn SKU nào đang có biên lợi nhuận gộp và tồn kho khả dụng tốt nhất hiện tại? -> Thưa chủ shop, dựa trên dữ liệu hiện tại, SKU 'Đèn Khuếch Tán Tinh Dầu Đá Thạch Anh & Muối Hồng LumiAroma' (TDM-AROMA-CRYSTAL) đang dẫn đầu với biên lợi nhuận gộp tốt nhất là 57.9%, cùng lượng tồn kho khả dụng ổn định (2",
+      "timestamp": "2026-12-18T08:23:40.616Z"
+    },
+    {
+      "id": "evt_cyc_1797581810985_3",
+      "cycleId": "cyc_1797581810985",
+      "eventType": "PROPOSAL_CREATED",
+      "fromAgentId": "agent-cskh-returns",
+      "fromAgentName": "Sub-Agent CSKH LumiCube",
+      "toAgentName": "Chủ Shop",
+      "department": "cskh_returns",
+      "summary": "Đề xuất mẫu phản hồi khách hàng Minh Anh",
+      "detail": "Đưa ra phương án phản hồi cam kết thời gian hoàn thiện và gửi hàng trước thứ 6.",
+      "timestamp": "2026-12-18T08:17:07.764Z"
+    },
+    {
+      "id": "evt_cyc_1797581810985_2",
+      "cycleId": "cyc_1797581810985",
+      "eventType": "CROSS_DEPT_REVIEW",
+      "fromAgentId": "agent-orders-inventory",
+      "fromAgentName": "Sub-Agent CSKH LumiCube",
+      "toAgentName": "Ops & Inventory AI",
+      "department": "orders_inventory",
+      "summary": "Kiểm tra năng lực sản xuất khắc tên",
+      "detail": "Xác nhận tồn kho SKU TDM-CUBE-12-PRO là 18 đơn vị, sẵn sàng để thực hiện khắc theo yêu cầu.",
+      "timestamp": "2026-12-18T08:17:06.764Z"
+    },
+    {
+      "id": "evt_cyc_1797581810985_1",
+      "cycleId": "cyc_1797581810985",
+      "eventType": "AGENT_SPAWNED",
+      "fromAgentId": "agent-cskh-returns",
+      "fromAgentName": "Care & Returns AI",
+      "toAgentName": "Sub-Agent CSKH LumiCube",
+      "department": "cskh_returns",
+      "summary": "Kích hoạt Sub-Agent xử lý đơn quà tặng tùy chỉnh",
+      "detail": "Kích hoạt agent chuyên trách sản phẩm LumiCube Pro để xử lý yêu cầu khắc bảng đồng.",
+      "timestamp": "2026-12-18T08:17:05.764Z"
+    },
+    {
+      "id": "evt_cyc_1797581810985_0",
+      "cycleId": "cyc_1797581810985",
+      "eventType": "TASK_ASSIGNED",
+      "fromAgentId": "agent-chief-orchestrator",
+      "fromAgentName": "Chief Orchestrator",
+      "toAgentName": "Care & Returns AI",
+      "department": "chief_orchestrator",
+      "summary": "Phân công xử lý gấp tin nhắn khách hàng Minh Anh",
+      "detail": "Có 1 tin nhắn mới từ Minh Anh (TikTok) hỏi về việc khắc tên trên SKU TDM-CUBE-12-PRO.",
+      "timestamp": "2026-12-18T08:17:04.764Z"
+    },
+    {
+      "id": "evt-workforce-boot",
+      "cycleId": "boot",
+      "eventType": "TASK_ASSIGNED",
+      "fromAgentId": "agent-chief-orchestrator",
+      "fromAgentName": "Chief Orchestrator AI",
+      "department": "chief_orchestrator",
+      "summary": "Khởi tạo Bộ máy 5 Phòng ban AI THE DAIKY MIX",
+      "detail": "Hệ thống đang ở chế độ AI tự phân tích & đề xuất — Chủ shop duyệt lệnh trước khi cập nhật dữ liệu thật vào SMART SHOP và Storefront.",
+      "timestamp": "2026-12-18T08:16:50.950Z"
+    }
+  ],
+  "proposals": [
+    {
+      "id": "prop_cyc_1797581810985_0",
+      "cycleId": "cyc_1797581810985",
+      "department": "cskh_returns",
+      "createdByAgentId": "sub_cyc_1797581810985_0",
+      "createdByAgentName": "Sub-Agent CSKH LumiCube",
+      "actionType": "CUSTOMER_CARE_RESOLUTION",
+      "title": "Phản hồi khách hàng Minh Anh về đơn quà tặng",
+      "rationale": "Khách hàng cần xác nhận gấp khả năng khắc tên lên bảng đồng trước thứ 6 để làm quà tặng tại Hà Nội.",
+      "impactEstimate": "449000",
+      "riskLevel": "low",
+      "status": "pending",
+      "mutationPayload": {
+        "sku": "TDM-CUBE-12-PRO",
+        "productName": "Đèn Ngủ Tiểu Cảnh Rêu LumiCube Pro 12cm (Full Giftbox)",
+        "customerLabel": "Minh Anh (TikTok)",
+        "issueSummary": "Hỏi thời gian khắc tên và gửi hàng trước thứ 6.",
+        "replyDraft": "Chào Minh Anh, THE DAIKY MIX đã nhận được yêu cầu của bạn. Với mẫu LumiCube Pro 12cm, bên mình hoàn toàn có thể khắc tên lên bảng đồng và gửi ngay trong hôm nay để kịp tới Hà Nội trước thứ 6. Bạn vui lòng xác nhận nội dung khắc để bên mình thực hiện ngay nhé!",
+        "channel": "TikTok",
+        "compensationVnd": 0
+      },
+      "createdAt": "2026-12-18T08:16:50.985Z"
+    }
+  ],
+  "executiveBriefing": {
+    "cycleId": "cyc_1797581810985",
+    "generatedAt": "2026-12-18T08:16:50.985Z",
+    "directiveUsed": "Quét toàn bộ tồn kho, đơn hàng, tin nhắn khách và đề xuất ưu tiên trong 24h cho THE DAIKY MIX.",
+    "headline": "Vận hành ổn định, cần ưu tiên xử lý đơn hàng tùy chỉnh tiềm năng.",
+    "revenueSummary": "Chưa có doanh thu phát sinh trong kỳ, Storefront có 2 lượt truy cập, cần cải thiện traffic.",
+    "inventoryAlerts": "Toàn bộ 7 SKU đều trên mức an toàn (min_stock), không cần nhập hàng gấp.",
+    "profitHealth": "Biên lợi nhuận tốt, trung bình >50%, dẫn đầu là TDM-AROMA-CRYSTAL (57.9%).",
+    "cskhSummary": "Đang có 1 yêu cầu tư vấn đơn quà tặng tiềm năng từ Minh Anh (TikTok).",
+    "marketingAngle": "Đẩy mạnh nội dung 'Quà tặng cá nhân hóa khắc tên' đánh vào đối tượng khách hàng cá nhân/doanh nghiệp.",
+    "next24hActions": [
+      "Phản hồi ngay tin nhắn của khách hàng Minh Anh để chốt đơn LumiCube Pro.",
+      "Kiểm tra lại quy trình khắc tên để đảm bảo thời gian giao hàng đúng cam kết.",
+      "Tăng cường chia sẻ nội dung sản phẩm lên các hội nhóm decor để cải thiện traffic (hiện tại mới có 2 views)."
+    ]
+  },
+  "agentChats": [
+    {
+      "id": "msg_h_1797582220616",
+      "agentId": "agent-orders-inventory",
+      "agentName": "Ops & Inventory AI",
+      "department": "orders_inventory",
+      "sender": "human",
+      "text": "Báo cáo ngắn SKU nào đang có biên lợi nhuận gộp và tồn kho khả dụng tốt nhất hiện tại?",
+      "timestamp": "2026-12-18T08:23:40.616Z"
+    },
+    {
+      "id": "msg_a_1797582220617",
+      "agentId": "agent-orders-inventory",
+      "agentName": "Ops & Inventory AI",
+      "department": "orders_inventory",
+      "sender": "agent",
+      "text": "Thưa chủ shop, dựa trên dữ liệu hiện tại, SKU 'Đèn Khuếch Tán Tinh Dầu Đá Thạch Anh & Muối Hồng LumiAroma' (TDM-AROMA-CRYSTAL) đang dẫn đầu với biên lợi nhuận gộp tốt nhất là 57.9%, cùng lượng tồn kho khả dụng ổn định (20/8 min_stock). Xếp thứ hai là 'Đèn Tranh Cát Thủy Tinh 3D' (TDM-SANDFLOW-LAMP) với biên lợi nhuận 54.5%. Các mã này đang có chỉ số sức khỏe hàng hóa rất tốt, đảm bảo cung ứng tốt cho các đơn hàng ngắn hạn.",
+      "suggestedFollowUp": "Chủ shop có muốn tôi soạn phản hồi cho khách hàng Minh Anh về đơn hàng LumiCube Pro 12cm để kịp tiến độ giao hàng trước thứ 6 không?",
+      "timestamp": "2026-12-18T08:23:41.116Z"
+    }
+  ],
+  "customerInbox": [
+    {
+      "id": "ticket-sample-1",
+      "customerName": "Minh Anh (TikTok)",
+      "channel": "TikTok",
+      "message": "Shop ơi mẫu đèn LumiCube Pro 12cm có khắc tên lên bảng đồng kịp gửi trước thứ 6 tuần này ở Hà Nội không ạ?",
+      "receivedAt": "2026-12-18T08:16:43.519Z"
+    }
+  ]
+}

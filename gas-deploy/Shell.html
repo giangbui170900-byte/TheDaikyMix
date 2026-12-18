@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <base target="_top" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><?= pageTitle ?></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      window.__TDM_GAS__ = {
+        isGas: true,
+        appUrl: <?!= JSON.stringify(appUrl) ?>,
+        page: <?!= JSON.stringify(page) ?>
+      };
+      window.__TDM_SHOW_ERR__ = function (msg) {
+        var box = document.getElementById('tdm-boot-error');
+        if (!box) {
+          box = document.createElement('div');
+          box.id = 'tdm-boot-error';
+          box.style.cssText = 'position:fixed;inset:16px 16px auto 16px;z-index:99999;background:#FEF2F2;border:1px solid #DC2626;color:#991B1B;padding:12px 16px;border-radius:8px;font-family:monospace;font-size:12px;white-space:pre-wrap;max-height:70vh;overflow:auto;';
+          if (document.body) document.body.appendChild(box);
+        }
+        box.textContent = 'Lỗi khởi chạy: ' + msg;
+      };
+      window.addEventListener('error', function (e) {
+        var detail = (e && e.message) || 'Unknown script error';
+        if (e && e.lineno) detail += ' (line ' + e.lineno + ':' + (e.colno || 0) + ')';
+        window.__TDM_SHOW_ERR__(detail);
+      });
+      window.addEventListener('unhandledrejection', function (e) {
+        var reason = e && e.reason;
+        window.__TDM_SHOW_ERR__((reason && (reason.stack || reason.message)) || String(reason || 'Promise rejection'));
+      });
+    </script>
+  </head>
+  <body class="bg-white text-[#0F172A] antialiased">
+    <?!= include(targetAppFile); ?>
+    <script>
+      (function () {
+        async function gunzipBase64(b64) {
+          var clean = String(b64 || '').replace(/\s+/g, '');
+          if (!clean) return '';
+          var bin = atob(clean);
+          var bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) {
+            bytes[i] = bin.charCodeAt(i);
+          }
+          if (typeof DecompressionStream === 'undefined') {
+            throw new Error('Trình duyệt quá cũ (thiếu DecompressionStream). Vui lòng dùng Chrome/Edge bản mới.');
+          }
+          var ds = new DecompressionStream('gzip');
+          var stream = new Blob([bytes]).stream().pipeThrough(ds);
+          return await new Response(stream).text();
+        }
+
+        async function boot() {
+          try {
+            var cssEl = document.getElementById('tdm-css-gz');
+            var jsEl = document.getElementById('tdm-js-gz');
+            if (!jsEl) {
+              throw new Error('Không tìm thấy dữ liệu ứng dụng (#tdm-js-gz). Kiểm tra lại file HTML đã dán đủ chưa.');
+            }
+            var cssText = cssEl ? await gunzipBase64(cssEl.textContent) : '';
+            if (cssText) {
+              var st = document.createElement('style');
+              st.textContent = cssText;
+              document.head.appendChild(st);
+            }
+            var jsText = await gunzipBase64(jsEl.textContent);
+            try {
+              (0, eval)(jsText);
+            } catch (evalErr) {
+              if (evalErr && evalErr.name === 'EvalError') {
+                var sc = document.createElement('script');
+                sc.textContent = jsText;
+                document.body.appendChild(sc);
+              } else {
+                throw evalErr;
+              }
+            }
+          } catch (err) {
+            window.__TDM_SHOW_ERR__((err && (err.stack || err.message)) || String(err));
+          }
+        }
+
+        boot();
+      })();
+    </script>
+  </body>
+</html>

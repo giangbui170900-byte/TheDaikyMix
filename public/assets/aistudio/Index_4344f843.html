@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142238">
+  <meta name="description" content="The Daily MIX SMART SHOP — hệ thống quản lý sản phẩm, tồn kho, đơn hàng và tài chính.">
+  <title>The Daily MIX SMART SHOP</title>
+  <?!= include('Styles'); ?>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-lockup">
+        <div class="brand-mark">TDM</div>
+        <div class="brand-copy">
+          <strong>THE DAILY MIX</strong>
+          <span>SMART SHOP MANAGER</span>
+        </div>
+      </div>
+
+      <div class="nav-caption">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Điều hướng chính">
+        <button class="nav active" data-page="dashboard" type="button"><span class="nav-icon">▦</span><span>Tổng quan</span></button>
+        <button class="nav" data-page="products" type="button"><span class="nav-icon">□</span><span>Sản phẩm</span></button>
+        <button class="nav" data-page="inventory" type="button"><span class="nav-icon">▤</span><span>Kho hàng</span></button>
+        <button class="nav" data-page="orders" type="button"><span class="nav-icon">▣</span><span>Đơn hàng</span></button>
+        <button class="nav" data-page="finance" type="button"><span class="nav-icon">◫</span><span>Tài chính</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <span>Google Sheets Database</span>
+        <small>Version 2.1 · Asia/Ho_Chi_Minh</small>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Mở menu">☰</button>
+          <div>
+            <div class="eyebrow">THE DAILY MIX / OPERATIONS</div>
+            <h1 id="pageTitle">Tổng quan</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="connection-pill" id="connectionStatus"><span class="status-dot"></span>Đang kết nối</div>
+          <div class="user-chip"><span class="user-avatar">T</span><span>Shop Admin</span></div>
+        </div>
+      </header>
+
+      <section id="pageContent" class="page-content" aria-live="polite">
+        <div class="loading"><span class="spinner"></span>Đang tải dữ liệu...</div>
+      </section>
+      <footer class="main-footer">THE DAILY MIX SMART SHOP <span>·</span> Internal business workspace</footer>
+    </main>
+  </div>
+
+  <?!= include('Scripts'); ?>
+  <script>
+    (function () {
+      var menu = document.getElementById('mobileMenu');
+      var sidebar = document.getElementById('sidebar');
+      if (menu && sidebar) menu.addEventListener('click', function () { sidebar.classList.toggle('open'); });
+      document.addEventListener('click', function (event) {
+        if (window.innerWidth <= 760 && sidebar && !sidebar.contains(event.target) && event.target !== menu) sidebar.classList.remove('open');
+      });
+    })();
+  </script>
+</body>
+</html>

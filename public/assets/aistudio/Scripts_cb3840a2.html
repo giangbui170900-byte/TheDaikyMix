@@ -1,0 +1,438 @@
+
+<script>
+const money = n => new Intl.NumberFormat("vi-VN", {
+  style:"currency", currency:"VND", maximumFractionDigits:0
+}).format(Number(n || 0));
+
+let currentPage = "dashboard";
+
+function api(functionName, ...args) {
+  return new Promise((resolve, reject) => {
+    if (!(window.google && google.script && google.script.run)) {
+      reject(new Error("Ứng dụng chưa được mở từ URL Web App của Google Apps Script."));
+      return;
+    }
+    google.script.run
+      .withSuccessHandler(resolve)
+      .withFailureHandler(err => reject(new Error(err.message || err)))
+      [functionName](...args);
+  });
+}
+
+function notify(message) {
+  const text = String(message || "Đã hoàn tất.");
+  let toast = document.getElementById("appToast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "appToast";
+    toast.className = "toast";
+    toast.setAttribute("role", "status");
+    toast.setAttribute("aria-live", "polite");
+    document.body.appendChild(toast);
+  }
+  toast.textContent = text;
+  toast.classList.add("show");
+  window.clearTimeout(notify._timer);
+  notify._timer = window.setTimeout(() => toast.classList.remove("show"), 3200);
+}
+
+function setLoading(message = "Đang tải dữ liệu...") {
+  document.getElementById("pageContent").innerHTML =
+    `<div class="loading">${message}</div>`;
+}
+
+async function navigate(page) {
+  currentPage = page;
+  document.querySelectorAll(".nav").forEach(btn =>
+    btn.classList.toggle("active", btn.dataset.page === page)
+  );
+
+  const titles = {
+    dashboard:"Tổng quan",
+    products:"Quản lý sản phẩm",
+    inventory:"Quản lý kho hàng",
+    orders:"Quản lý đơn hàng",
+    finance:"Quản lý tài chính"
+  };
+
+  document.getElementById("pageTitle").textContent = titles[page];
+  await renderPage();
+}
+
+async function renderPage() {
+  setLoading();
+
+  try {
+    if (currentPage === "dashboard") await renderDashboard();
+    if (currentPage === "products") await renderProducts();
+    if (currentPage === "inventory") await renderInventory();
+    if (currentPage === "orders") await renderOrders();
+    if (currentPage === "finance") await renderFinance();
+
+    document.getElementById("connectionStatus").textContent =
+      "● Đã kết nối";
+  } catch (error) {
+    document.getElementById("pageContent").innerHTML =
+      `<div class="card">Không thể tải dữ liệu: ${escapeHtml(error.message)}</div>`;
+    document.getElementById("connectionStatus").textContent =
+      "● Có lỗi kết nối";
+  }
+}
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;",
+    '"':"&quot;", "'":"&#39;"
+  })[c]);
+}
+
+function metric(label, value, note = "") {
+  return `<div class="card">
+    <div class="metric-label">${label}</div>
+    <div class="metric-value">${value}</div>
+    <div class="metric-note">${note}</div>
+  </div>`;
+}
+
+async function renderDashboard() {
+  const d = await api("getDashboard");
+
+  document.getElementById("pageContent").innerHTML = `
+    <div class="grid">
+      ${metric("Sản phẩm", d.product_count, "Tổng SKU")}
+      ${metric("Tổng đơn hàng", d.order_count, "Đơn đã ghi nhận")}
+      ${metric("Doanh thu hoàn thành", money(d.revenue), "Đơn có trạng thái hoàn thành")}
+      ${metric("Giá trị tồn kho", money(d.stock_value), "Theo giá vốn")}
+      ${metric("Tiền thu đã ghi", money(d.income), "Giao dịch thu")}
+      ${metric("Tiền chi đã ghi", money(d.expenses), "Giao dịch chi")}
+      ${metric("Chênh lệch thu chi", money(d.recorded_cash_net), "Không đồng nghĩa lợi nhuận")}
+      ${metric("Cảnh báo kho", d.low_stock + d.out_of_stock, "SKU cần kiểm tra")}
+    </div>
+    <div class="section card">
+      <div class="section-heading"><h2>Việc cần chú ý</h2></div>
+      <p>Có ${d.low_stock} sản phẩm sắp hết hàng.</p>
+      <p>Có ${d.out_of_stock} sản phẩm đã hết hàng.</p>
+      <p>${d.order_count - d.completed_orders} đơn chưa hoàn thành hoặc đang xử lý.</p>
+    </div>`;
+}
+
+async function renderProducts() {
+  const products = await api("getProducts");
+
+  document.getElementById("pageContent").innerHTML = `
+    <div class="section-heading">
+      <h2>Danh mục sản phẩm</h2>
+      <button class="button primary" onclick="openProductForm()">+ Thêm sản phẩm</button>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr>
+        <th>SKU</th><th>Tên sản phẩm</th><th>Giá vốn</th>
+        <th>Giá bán</th><th>Tồn kho</th><th>Trạng thái</th>
+        <th></th>
+      </tr></thead>
+      <tbody>${products.map(p => `
+        <tr>
+          <td>${escapeHtml(p.sku)}</td>
+          <td>${escapeHtml(p.name)}</td>
+          <td>${money(p.cost_price)}</td>
+          <td>${money(p.selling_price)}</td>
+          <td>${p.stock}</td>
+          <td><span class="status">${p.stock <= 0 ? "Hết hàng" : p.stock <= Number(p.min_stock) ? "Sắp hết" : "Đang bán"}</span></td>
+          <td><button class="button" onclick='editProduct(${JSON.stringify(p).replace(/'/g,"&#39;")})'>Sửa</button></td>
+        </tr>`).join("") || `<tr><td colspan="7" class="empty">Chưa có sản phẩm.</td></tr>`}
+      </tbody>
+    </table></div>`;
+}
+
+function openProductForm(product = null) {
+  const p = product || {};
+  const isEdit = Boolean(p.id);
+
+  showModal(isEdit ? "Chỉnh sửa sản phẩm" : "Thêm sản phẩm", `
+    <form id="productForm">
+      <input type="hidden" name="id" value="${escapeHtml(p.id || "")}">
+      <div class="form-grid">
+        <div class="field">
+          <label for="productSku">Mã SKU</label>
+          <input
+            id="productSku"
+            name="sku"
+            type="text"
+            value="${escapeHtml(p.sku || "") }"
+            placeholder="Nhập SKU hoặc để trống để tự động tạo"
+            maxlength="50"
+            pattern="[A-Za-z0-9][A-Za-z0-9._-]{0,49}"
+            title="Dùng chữ không dấu, số, dấu chấm, gạch dưới hoặc gạch ngang."
+            ${isEdit ? "readonly aria-readonly=\"true\"" : ""}
+            
+          >
+          <small class="field-hint">${isEdit ? "SKU được khóa để bảo toàn lịch sử kho và đơn hàng." : "Có thể nhập mã riêng; để trống để hệ thống tự tạo SKU."}</small>
+        </div>
+        ${field("Tên sản phẩm", "name", p.name)}
+        ${field("Danh mục", "category", p.category)}
+        ${field("Nhà cung cấp", "supplier", p.supplier)}
+        ${field("Giá vốn", "cost_price", p.cost_price ?? 0, "number")}
+        ${field("Giá bán", "selling_price", p.selling_price ?? 0, "number")}
+        ${field("Tồn tối thiểu", "min_stock", p.min_stock ?? 0, "number")}
+        ${isEdit ? "" : field("Tồn đầu kỳ", "opening_stock", 0, "number")}
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="button" onclick="closeModal()">Hủy</button>
+        <button class="button primary" type="submit">${isEdit ? "Lưu thay đổi" : "Tạo sản phẩm"}</button>
+      </div>
+    </form>`, async form => {
+      const data = Object.fromEntries(new FormData(form).entries());
+      data.cost_price = Number(data.cost_price || 0);
+      data.selling_price = Number(data.selling_price || 0);
+      data.min_stock = Number(data.min_stock || 0);
+      if (!isEdit) data.opening_stock = Number(data.opening_stock || 0);
+
+      try {
+        const result = await api("saveProduct", data);
+        closeModal();
+        notify(result && result.message ? result.message : "Đã lưu sản phẩm.");
+        await renderPage();
+      } catch (e) {
+        notify(e.message || "Không thể lưu sản phẩm.");
+      }
+    });
+}
+
+function editProduct(p) {
+  openProductForm(p);
+}
+
+async function renderInventory() {
+  const items = await api("getInventory");
+  document.getElementById("pageContent").innerHTML = `
+    <div class="section-heading">
+      <h2>Tình trạng tồn kho</h2>
+      <button class="button primary" onclick="openStockForm()">+ Nhập / Xuất kho</button>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>SKU</th><th>Sản phẩm</th><th>Tồn kho</th>
+      <th>Tồn tối thiểu</th><th>Giá trị tồn</th><th>Trạng thái</th></tr></thead>
+      <tbody>${items.map(p => `<tr>
+        <td>${escapeHtml(p.sku)}</td><td>${escapeHtml(p.name)}</td>
+        <td>${p.stock}</td><td>${p.min_stock}</td>
+        <td>${money(p.stock_value)}</td>
+        <td><span class="status">${p.status === "normal" ? "Bình thường" : p.status === "low_stock" ? "Sắp hết" : "Hết hàng"}</span></td>
+      </tr>`).join("") || `<tr><td colspan="6" class="empty">Chưa có dữ liệu.</td></tr>`}</tbody>
+    </table></div>`;
+}
+
+async function openStockForm() {
+  const products = await api("getProducts");
+  const options = products.map(p =>
+    `<option value="${escapeHtml(p.sku)}">${escapeHtml(p.sku)} — ${escapeHtml(p.name)}</option>`
+  ).join("");
+
+  showModal("Ghi nhận nhập / xuất kho", `
+    <form id="stockForm">
+      <div class="form-grid">
+        <div class="field"><label>Sản phẩm</label><select name="sku" required>${options}</select></div>
+        <div class="field"><label>Loại giao dịch</label>
+          <select name="type"><option value="IN">Nhập kho</option><option value="OUT">Xuất kho</option></select>
+        </div>
+        ${field("Số lượng","quantity","","number")}
+        ${field("Mã tham chiếu","reference")}
+        <div class="field" style="grid-column:1/-1">${field("Ghi chú","note")}</div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="button" onclick="closeModal()">Hủy</button>
+        <button class="button primary">Lưu giao dịch</button>
+      </div>
+    </form>`, async form => {
+      const data = Object.fromEntries(new FormData(form).entries());
+      try {
+        await api("createStockTransaction", data);
+        closeModal();
+        notify("Đã ghi nhận giao dịch kho.");
+        renderPage();
+      } catch(e) { notify(e.message); }
+    });
+}
+
+async function renderOrders() {
+  const orders = await api("getOrders");
+  document.getElementById("pageContent").innerHTML = `
+    <div class="section-heading">
+      <h2>Danh sách đơn hàng</h2>
+      <button class="button primary" onclick="openOrderForm()">+ Tạo đơn hàng</button>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Mã đơn</th><th>Ngày đặt</th><th>Khách hàng</th>
+      <th>Giá trị</th><th>Trạng thái</th><th>Cập nhật</th></tr></thead>
+      <tbody>${orders.map(o => `<tr>
+        <td>${escapeHtml(o.order_code)}</td>
+        <td>${escapeHtml(o.order_date)}</td>
+        <td>${escapeHtml(o.customer)}</td>
+        <td>${money(o.total_amount)}</td>
+        <td>${escapeHtml(o.status)}</td>
+        <td><select onchange="changeOrderStatus('${o.id}',this.value)">
+          ${["new","confirmed","design","production","received","packing","shipped","completed","cancelled","returned"].map(s =>
+            `<option value="${s}" ${s===o.status?"selected":""}>${s}</option>`
+          ).join("")}
+        </select></td>
+      </tr>`).join("") || `<tr><td colspan="6" class="empty">Chưa có đơn hàng.</td></tr>`}</tbody>
+    </table></div>`;
+}
+
+async function openOrderForm() {
+  const products = await api("getProducts");
+  const options = products.map(p =>
+    `<option value="${escapeHtml(p.sku)}">${escapeHtml(p.sku)} — ${escapeHtml(p.name)}</option>`
+  ).join("");
+
+  showModal("Tạo đơn hàng", `
+    <form id="orderForm">
+      <div class="form-grid">
+        ${field("Mã đơn Shopee","order_code")}
+        ${field("Khách hàng","customer")}
+        <div class="field"><label>Sản phẩm</label><select name="sku" required>${options}</select></div>
+        ${field("Số lượng","quantity",1,"number")}
+        ${field("Giá bán / sản phẩm","unit_price",0,"number")}
+        ${field("Ngày đặt","order_date",new Date().toISOString().slice(0,10),"date")}
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="button" onclick="closeModal()">Hủy</button>
+        <button class="button primary">Tạo đơn</button>
+      </div>
+    </form>`, async form => {
+      const data = Object.fromEntries(new FormData(form).entries());
+      try {
+        await api("saveOrder", {
+          order_code:data.order_code,
+          customer:data.customer,
+          order_date:data.order_date,
+          items:[{
+            sku:data.sku,
+            quantity:Number(data.quantity),
+            unit_price:Number(data.unit_price)
+          }]
+        });
+        closeModal();
+        notify("Đã tạo đơn hàng.");
+        renderPage();
+      } catch(e) { notify(e.message); }
+    });
+}
+
+async function changeOrderStatus(id,status) {
+  try {
+    await api("updateOrderStatus",id,status);
+    notify("Đã cập nhật trạng thái.");
+    renderPage();
+  } catch(e) { notify(e.message); }
+}
+
+async function renderFinance() {
+  const data = await api("getFinance");
+  const income = data.filter(x=>x.type==="INCOME").reduce((s,x)=>s+Number(x.amount),0);
+  const expense = data.filter(x=>x.type==="EXPENSE").reduce((s,x)=>s+Number(x.amount),0);
+
+  document.getElementById("pageContent").innerHTML = `
+    <div class="grid">
+      ${metric("Tổng thu",money(income))}
+      ${metric("Tổng chi",money(expense))}
+      ${metric("Chênh lệch",money(income-expense))}
+      ${metric("Giao dịch",data.length)}
+    </div>
+    <div class="section-heading" style="margin-top:24px">
+      <h2>Sổ thu chi</h2>
+      <button class="button primary" onclick="openFinanceForm()">+ Ghi giao dịch</button>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Ngày</th><th>Loại</th><th>Danh mục</th>
+      <th>Số tiền</th><th>Ghi chú</th></tr></thead>
+      <tbody>${data.map(x=>`<tr>
+        <td>${escapeHtml(x.transaction_date)}</td>
+        <td>${x.type==="INCOME"?"Thu":"Chi"}</td>
+        <td>${escapeHtml(x.category)}</td>
+        <td>${money(x.amount)}</td>
+        <td>${escapeHtml(x.note)}</td>
+      </tr>`).join("") || `<tr><td colspan="5" class="empty">Chưa có giao dịch.</td></tr>`}</tbody>
+    </table></div>`;
+}
+
+function openFinanceForm() {
+  showModal("Ghi nhận thu / chi", `
+    <form id="financeForm">
+      <div class="form-grid">
+        <div class="field"><label>Loại</label><select name="type">
+          <option value="INCOME">Thu nhập</option>
+          <option value="EXPENSE">Chi phí</option>
+        </select></div>
+        <div class="field"><label>Danh mục</label><select name="category">
+          <option>Vốn góp</option><option>Doanh thu</option>
+          <option>Nhập hàng</option><option>Sản xuất</option>
+          <option>Đóng gói</option><option>Phí sàn</option>
+          <option>Quảng cáo</option><option>Khác</option>
+        </select></div>
+        ${field("Số tiền","amount","","number")}
+        ${field("Ngày giao dịch","transaction_date",new Date().toISOString().slice(0,10),"date")}
+        ${field("Mã tham chiếu","reference")}
+        ${field("Ghi chú","note")}
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="button" onclick="closeModal()">Hủy</button>
+        <button class="button primary">Lưu giao dịch</button>
+      </div>
+    </form>`, async form => {
+      const data = Object.fromEntries(new FormData(form).entries());
+      try {
+        await api("saveFinance",data);
+        closeModal();
+        notify("Đã lưu giao dịch.");
+        renderPage();
+      } catch(e) { notify(e.message); }
+    });
+}
+
+function field(label, name, value = "", type = "text", disabled = false) {
+  const id = "field_" + name;
+  const numericAttrs = type === "number"
+    ? `min="0" step="${name === "min_stock" || name === "opening_stock" ? "1" : "1"}"`
+    : "";
+  const required = ["name", "amount"].includes(name) ? "required" : "";
+  return `<div class="field">
+    <label for="${id}">${escapeHtml(label)}${required ? " *" : ""}</label>
+    <input id="${id}" name="${name}" type="${type}"
+      value="${escapeHtml(value)}" ${numericAttrs}
+      ${disabled ? "disabled" : ""} ${required}>
+  </div>`;
+}
+
+function showModal(title,html,onSubmit) {
+  const old = document.getElementById("modal");
+  if(old) old.remove();
+
+  const div = document.createElement("div");
+  div.id = "modal";
+  div.className = "modal show";
+  div.innerHTML = `<div class="modal-box">
+    <h2>${title}</h2>${html}</div>`;
+  document.body.appendChild(div);
+
+  const form = div.querySelector("form");
+  form.addEventListener("submit",e=>{
+    e.preventDefault();
+    onSubmit(form);
+  });
+}
+
+function closeModal() {
+  const modal = document.getElementById("modal");
+  if(modal) modal.remove();
+}
+
+function refreshPage() {
+  renderPage();
+}
+
+document.querySelectorAll(".nav").forEach(btn => {
+  btn.addEventListener("click",()=>navigate(btn.dataset.page));
+});
+
+navigate("dashboard");
+</script>

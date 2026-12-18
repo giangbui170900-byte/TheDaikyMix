@@ -1,0 +1,501 @@
+{
+  "gasBridgeUrl": "https://script.google.com/macros/s/AKfycbxbTCXVZzrYiUZt5AUzfnPg-mQkLvtrF2ALEz591NMd6pKjzOpdmf13ZBa99UB0XvowKw/exec",
+  "lastSyncedAt": "2026-12-05T08:03:04.691Z",
+  "products": [
+    {
+      "id": "sp-TDM-MOS-405",
+      "sku": "TDM-MOS-405",
+      "name": "Tranh & Hộp Đèn Moss Art / Khu vườn thu nhỏ Cá nhân hóa",
+      "category": "Moss Art & Quà tặng",
+      "supplier": "1688 + Xưởng gia công VN",
+      "cost_price": 205000,
+      "selling_price": 429000,
+      "min_stock": 6,
+      "stock": 15,
+      "publishStatus": "hidden",
+      "description": "Kết hợp rêu bảo tồn nhiều lớp màu + hoa khô bất tử + khắc tên gia đình hoặc câu quote chữa lành trên viền gỗ óc chó.",
+      "image": "/src/assets/images/daiky_moss_cube_design_1795877900668.jpg",
+      "gallery": [],
+      "dimensions": "10×10cm / 12×12cm",
+      "highlights": [
+        "Kết hợp rêu bảo tồn nhiều lớp màu + hoa khô bất tử + khắc tên gia đình hoặc câu quote chữa lành trên viền gỗ óc chó."
+      ],
+      "variants": [],
+      "dropshipMode": false,
+      "updatedAt": "2026-12-04T16:57:22.832Z"
+    },
+    {
+      "id": "sp-tdm-cube-12-pro",
+      "sku": "TDM-CUBE-12-PRO",
+      "name": "Đèn Ngủ Tiểu Cảnh Rêu LumiCube Pro 12cm (Full Giftbox)",
+      "category": "Đèn tiểu cảnh cao cấp",
+      "supplier": "1688 + Xưởng Mộc CNC VN",
+      "cost_price": 230000,
+      "selling_price": 449000,
+      "min_stock": 5,
+      "stock": 18,
+      "publishStatus": "published",
+      "description": "Phiên bản LumiCube Pro 12cm cỡ lớn với nắp gỗ óc chó LED âm 3000K có dimmer chỉnh 3 mức sáng, đế Midnight Navy khắc bảng đồng cá nhân hóa và hệ sinh thái rêu bảo tồn thật xanh bền 3–5 năm không cần tưới nước.",
+      "image": "/src/assets/images/daiky_moss_cube_design_1795877900668.jpg",
+      "gallery": [
+        "/src/assets/images/daiky_moss_cube_design_1795877900668.jpg",
+        "/src/assets/images/daiky_giftbox_packaging_1795877901091.jpg",
+        "/src/assets/images/tdm_night_glow_desk_1795875794364.jpg"
+      ],
+      "dimensions": "12×12×12cm",
+      "highlights": [
+        "Nắp gỗ óc chó LED âm 3000K + dimmer chỉnh sáng qua cổng USB.",
+        "Tặng kèm khắc tên laser miễn phí trên thẻ đồng/acrylic vàng.",
+        "Hộp cứng Midnight Navy + khay xốp EPE CNC + túi kem quai dệt + 2 thiệp."
+      ],
+      "variants": [
+        {
+          "id": "v-bday",
+          "label": "Chủ đề Sinh nhật (Gấu & Bánh kem)",
+          "priceDelta": 0
+        },
+        {
+          "id": "v-healing",
+          "label": "Chủ đề Desk Healing (Rêu & Lũa)",
+          "priceDelta": 0
+        },
+        {
+          "id": "v-couple",
+          "label": "Chủ đề Couple Kỷ niệm (2 Gấu)",
+          "priceDelta": 20000
+        }
+      ],
+      "dropshipMode": false,
+      "updatedAt": "2026-12-05T08:03:04.663Z"
+    },
+    {
+      "id": "sp-tdm-cube-10",
+      "sku": "TDM-CUBE-10",
+      "name": "Đèn Ngủ Tiểu Cảnh Rêu LumiCube Standard 10cm",
+      "category": "Đèn tiểu cảnh lắp sẵn",
+      "supplier": "1688 + Xưởng Mộc VN",
+      "cost_price": 165000,
+      "selling_price": 339000,
+      "min_stock": 8,
+      "stock": 24,
+      "publishStatus": "published",
+      "description": "Mẫu LumiCube Standard 10cm nhỏ gọn đặt bàn làm việc, kệ sách hoặc tab đầu giường. Kết hợp rêu tuần lộc thật, lũa linh sam, charm resin sơn lì và ánh sáng vàng ấm 3000K thư giãn.",
+      "image": "/src/assets/images/daiky_closeup_details_1795877900827.jpg",
+      "gallery": [
+        "/src/assets/images/daiky_closeup_details_1795877900827.jpg",
+        "/src/assets/images/tdm_night_glow_desk_1795875794364.jpg",
+        "/src/assets/images/daiky_unboxing_hero_1795877876686.jpg"
+      ],
+      "dimensions": "10×10×10cm",
+      "highlights": [
+        "Rêu bảo tồn tự nhiên không cần ánh nắng hay tưới nước.",
+        "Đóng gói chống sốc 2 lớp, bảo hành vỡ kính 1 đổi 1 trong 24h.",
+        "Sẵn sàng đi tặng với bộ thiệp & túi quà chuẩn THE DAIKY MIX."
+      ],
+      "variants": [
+        {
+          "id": "v-std-bday",
+          "label": "Gấu Sinh nhật + Lũa nhỏ",
+          "priceDelta": 0
+        },
+        {
+          "id": "v-std-astro",
+          "label": "Phi hành gia Thư giãn",
+          "priceDelta": 10000
+        }
+      ],
+      "dropshipMode": false,
+      "updatedAt": "2026-12-05T08:02:20.688Z"
+    },
+    {
+      "id": "sp-tdm-diy-kit",
+      "sku": "TDM-DIY-KIT",
+      "name": "Bộ Kit Tự Làm Tiểu Cảnh Rêu LumiCube DIY 10cm",
+      "category": "Bộ Kit DIY Quà tặng",
+      "supplier": "1688 + Xưởng Mộc VN",
+      "cost_price": 135000,
+      "selling_price": 269000,
+      "min_stock": 10,
+      "stock": 30,
+      "publishStatus": "published",
+      "description": "Trọn bộ tự tay decor món quà ý nghĩa chỉ trong 15 phút: Bể kính viền đen 10cm, nắp gỗ LED USB, rêu bảo tồn phân tầng màu, lũa linh sam, sỏi suối, nhíp gắp dài và charm resin chọn lọc.",
+      "image": "/src/assets/images/tdm_diy_kit_flatlay_1795875795054.jpg",
+      "gallery": [
+        "/src/assets/images/tdm_diy_kit_flatlay_1795875795054.jpg",
+        "/src/assets/images/daiky_tote_cards_1795877877853.jpg"
+      ],
+      "dimensions": "10×10×10cm",
+      "highlights": [
+        "Đầy đủ phụ kiện, keo trung tính an toàn không làm mờ kính.",
+        "Kèm video QR hướng dẫn bố cục từng bước cực dễ làm.",
+        "Phù hợp quà tự làm tặng người yêu, bạn thân hoặc workshop."
+      ],
+      "variants": [
+        {
+          "id": "v-diy-bear",
+          "label": "Bộ Kit + Charm Gấu Resin",
+          "priceDelta": 0
+        },
+        {
+          "id": "v-diy-cat",
+          "label": "Bộ Kit + Charm Mèo Đọc Sách",
+          "priceDelta": 0
+        }
+      ],
+      "dropshipMode": true,
+      "updatedAt": "2026-12-05T08:02:20.688Z"
+    },
+    {
+      "id": "sp-tdm-aroma-crystal",
+      "sku": "TDM-AROMA-CRYSTAL",
+      "name": "Đèn Khuếch Tán Tinh Dầu Đá Thạch Anh & Muối Hồng LumiAroma",
+      "category": "Đèn Tinh Dầu & Pha Lê",
+      "supplier": "1688 Turnkey + NCC Tinh dầu & Bao bì VN",
+      "cost_price": 168000,
+      "selling_price": 399000,
+      "min_stock": 8,
+      "stock": 20,
+      "publishStatus": "published",
+      "description": "Tinh thể đá muối tự nhiên kết hợp cốc thủy tinh hổ phách & đế LED 3000K tản nhiệt nhẹ giúp khuếch tán tinh dầu nguyên chất. Kèm hộp cứng Navy và thiệp quà tặng.",
+      "image": "/src/assets/images/aroma_crystal_hero_1796274013009.jpg",
+      "gallery": [
+        "/src/assets/images/aroma_crystal_hero_1796274013009.jpg",
+        "/src/assets/images/content_aroma_evening_diffuser_1796371551716.jpg",
+        "/src/assets/images/content_aroma_gift_unbox_1796371552103.jpg"
+      ],
+      "dimensions": "11×11×13.5cm",
+      "highlights": [
+        "Lọ tinh dầu oải hương/cam ngọt 10ml tặng kèm khi mua bản Giftbox.",
+        "Không khói, không lửa, an toàn đặt đầu giường & bàn làm việc.",
+        "Hộp quà Navy sang trọng, thiệp chúc mừng ép kim THE DAIKY MIX."
+      ],
+      "variants": [
+        {
+          "id": "v-aroma-lavender",
+          "label": "Kèm Tinh dầu Lavender 10ml",
+          "priceDelta": 0
+        },
+        {
+          "id": "v-aroma-citrus",
+          "label": "Kèm Tinh dầu Cam Bergamot 10ml",
+          "priceDelta": 0
+        }
+      ],
+      "dropshipMode": false,
+      "updatedAt": "2026-12-05T08:02:20.688Z"
+    },
+    {
+      "id": "sp-tdm-sandflow-lamp",
+      "sku": "TDM-SANDFLOW-LAMP",
+      "name": "Đèn Tranh Cát Thủy Tinh Chuyển Động 3D LumiSand Zen",
+      "category": "Đèn Decor Chuyển Động",
+      "supplier": "1688 Turnkey + Xưởng Bao bì VN",
+      "cost_price": 195000,
+      "selling_price": 429000,
+      "min_stock": 6,
+      "stock": 15,
+      "publishStatus": "published",
+      "description": "Tranh cát 3D xoay 360 độ tạo dòng chảy sa mạc & núi non mới mẻ mỗi lần đảo chiều, kết hợp đèn viền LED 3 chế độ màu cảm ứng chạm.",
+      "image": "/src/assets/images/sandflow_daiky_hero_1796403489059.jpg",
+      "gallery": [
+        "/src/assets/images/sandflow_daiky_hero_1796403489059.jpg",
+        "/src/assets/images/pkg_epe_sandflow_flat_1796403491931.jpg",
+        "/src/assets/images/content_sandflow_zen_desk_1796371553041.jpg",
+        "/src/assets/images/pkg_alt_kraft_window_1796403492946.jpg"
+      ],
+      "dimensions": "Ø 18cm · Đế 19×5.5×4.5cm",
+      "highlights": [
+        "Kính cường lực trong suốt không bọt khí lớn, van chỉnh khí kèm sẵn.",
+        "3 chế độ ánh sáng ấm / trung tính / trắng đọc sách chống mỏi mắt.",
+        "Hộp xốp CNC chống vỡ tuyệt đối khi giao hàng hỏa tốc & liên tỉnh."
+      ],
+      "variants": [
+        {
+          "id": "v-sand-gold",
+          "label": "Cát Sa mạc Vàng Champagne",
+          "priceDelta": 0
+        },
+        {
+          "id": "v-sand-blue",
+          "label": "Cát Đại dương Xanh Deep Blue",
+          "priceDelta": 0
+        }
+      ],
+      "dropshipMode": false,
+      "updatedAt": "2026-12-05T08:03:04.691Z"
+    },
+    {
+      "id": "sp-ref-crystal-b2b",
+      "sku": "REF-CRYSTAL-B2B",
+      "name": "Đèn Khối Pha Lê Khắc Laser 3D Kèm Ống Cắm Bút Gỗ B2B",
+      "category": "Quà Tặng K9 & B2B",
+      "supplier": "Xưởng 1688 Phố Giang + Laser & Bao bì VN",
+      "cost_price": 245000,
+      "selling_price": 489000,
+      "min_stock": 10,
+      "stock": 25,
+      "publishStatus": "published",
+      "description": "Khối pha lê quang học K9 chữ nhật 10×6×6cm khắc laser 3D nội khối (Dải Ngân Hà / Hoa Sen / Công trình B2B) đặt trên đế gỗ óc chó 21×7×11cm tích hợp ống cắm bút cảm ứng chạm 3 mức sáng.",
+      "image": "/src/assets/images/crystal_b2b_hero_clean_1796403489608.jpg",
+      "gallery": [
+        "/src/assets/images/crystal_b2b_hero_clean_1796403489608.jpg",
+        "/src/assets/images/pkg_epe_crystal_b2b_1796403491900.jpg",
+        "/src/assets/images/content_k9_b2b_giftset_1796371568741.jpg",
+        "/src/assets/images/pkg_alt_kraft_window_1796403492946.jpg"
+      ],
+      "dimensions": "Đế 21×7×11cm · Khối K9 10×6×6cm",
+      "highlights": [
+        "Khắc laser 3D vĩnh viễn bên trong lòng khối pha lê K9 siêu trong.",
+        "Đế gỗ liền ống cắm bút + nút chạm cảm ứng, hỗ trợ khắc logo doanh nghiệp từ 10 bộ.",
+        "Hộp cứng Navy khay EPE CNC 25mm tách riêng 2 khoang pha lê & đế gỗ."
+      ],
+      "variants": [
+        {
+          "id": "v-k9-galaxy",
+          "label": "Option A · Hộp Navy · Khối K9 Dải Ngân Hà",
+          "priceDelta": 0
+        },
+        {
+          "id": "v-k9-lotus",
+          "label": "Option A · Hộp Navy · Khối K9 Hoa Sen Phong Thủy",
+          "priceDelta": 0
+        },
+        {
+          "id": "v-k9-b2b",
+          "label": "Option A · Khắc Logo Doanh Nghiệp Riêng (B2B)",
+          "priceDelta": 30000
+        }
+      ],
+      "dropshipMode": false,
+      "updatedAt": "2026-12-05T08:02:20.688Z"
+    }
+  ],
+  "orders": [],
+  "reservations": [],
+  "auditLogs": [
+    {
+      "id": "aud_1796457784691",
+      "actor": "VerifyBot",
+      "action": "SYNC_PRODUCTS_CATALOG",
+      "entity": "7 SKUs",
+      "timestamp": "2026-12-05T08:03:04.691Z",
+      "result": "success",
+      "detail": "Đã đồng bộ danh mục Storefront (6 sản phẩm đang mở bán)"
+    },
+    {
+      "id": "aud_1796457784684",
+      "actor": "VerifyBot",
+      "action": "SYNC_PRODUCTS_CATALOG",
+      "entity": "7 SKUs",
+      "timestamp": "2026-12-05T08:03:04.684Z",
+      "result": "success",
+      "detail": "Đã đồng bộ danh mục Storefront (5 sản phẩm đang mở bán)"
+    },
+    {
+      "id": "aud_1796457784663",
+      "actor": "System",
+      "action": "SYNC_PRODUCTS_CATALOG",
+      "entity": "7 SKUs",
+      "timestamp": "2026-12-05T08:03:04.663Z",
+      "result": "success",
+      "detail": "Đã đồng bộ danh mục Storefront (6 sản phẩm đang mở bán)"
+    },
+    {
+      "id": "audit-seed-unify-6skus-v3",
+      "actor": "System",
+      "action": "UNIFY_CANONICAL_6_SKUS",
+      "entity": "StoreCatalog",
+      "timestamp": "2026-12-05T08:02:20.688Z",
+      "result": "success",
+      "detail": "Chuẩn hóa đồng bộ 6 SKU, ảnh Studio sạch & thông số kích thước/giá vốn"
+    },
+    {
+      "id": "aud_1796403442833",
+      "actor": "ShopManager",
+      "action": "SYNC_PRODUCTS_CATALOG",
+      "entity": "7 SKUs",
+      "timestamp": "2026-12-04T16:57:22.832Z",
+      "result": "success",
+      "detail": "Đã đồng bộ danh mục Storefront (5 sản phẩm đang mở bán)"
+    },
+    {
+      "id": "aud_1796403442268",
+      "actor": "ShopManager",
+      "action": "SYNC_PRODUCTS_CATALOG",
+      "entity": "7 SKUs",
+      "timestamp": "2026-12-04T16:57:22.268Z",
+      "result": "success",
+      "detail": "Đã đồng bộ danh mục Storefront (6 sản phẩm đang mở bán)"
+    },
+    {
+      "id": "aud_1796403439519",
+      "actor": "ShopManager",
+      "action": "SYNC_PRODUCTS_CATALOG",
+      "entity": "7 SKUs",
+      "timestamp": "2026-12-04T16:57:19.519Z",
+      "result": "success",
+      "detail": "Đã đồng bộ danh mục Storefront (7 sản phẩm đang mở bán)"
+    },
+    {
+      "id": "aud_1796403438681",
+      "actor": "ShopManager",
+      "action": "SYNC_PRODUCTS_CATALOG",
+      "entity": "7 SKUs",
+      "timestamp": "2026-12-04T16:57:18.680Z",
+      "result": "success",
+      "detail": "Đã đồng bộ danh mục Storefront (6 sản phẩm đang mở bán)"
+    },
+    {
+      "id": "aud_1796403438066",
+      "actor": "ShopManager",
+      "action": "SYNC_PRODUCTS_CATALOG",
+      "entity": "7 SKUs",
+      "timestamp": "2026-12-04T16:57:18.066Z",
+      "result": "success",
+      "detail": "Đã đồng bộ danh mục Storefront (5 sản phẩm đang mở bán)"
+    },
+    {
+      "id": "aud_1796403437308",
+      "actor": "ShopManager",
+      "action": "SYNC_PRODUCTS_CATALOG",
+      "entity": "7 SKUs",
+      "timestamp": "2026-12-04T16:57:17.308Z",
+      "result": "success",
+      "detail": "Đã đồng bộ danh mục Storefront (4 sản phẩm đang mở bán)"
+    },
+    {
+      "id": "aud_1796403436907",
+      "actor": "ShopManager",
+      "action": "SYNC_PRODUCTS_CATALOG",
+      "entity": "7 SKUs",
+      "timestamp": "2026-12-04T16:57:16.907Z",
+      "result": "success",
+      "detail": "Đã đồng bộ danh mục Storefront (3 sản phẩm đang mở bán)"
+    },
+    {
+      "id": "aud_1796403435831",
+      "actor": "ShopManager",
+      "action": "SYNC_PRODUCTS_CATALOG",
+      "entity": "7 SKUs",
+      "timestamp": "2026-12-04T16:57:15.831Z",
+      "result": "success",
+      "detail": "Đã đồng bộ danh mục Storefront (2 sản phẩm đang mở bán)"
+    },
+    {
+      "id": "aud_1796403435457",
+      "actor": "ShopManager",
+      "action": "SYNC_PRODUCTS_CATALOG",
+      "entity": "7 SKUs",
+      "timestamp": "2026-12-04T16:57:15.457Z",
+      "result": "success",
+      "detail": "Đã đồng bộ danh mục Storefront (1 sản phẩm đang mở bán)"
+    },
+    {
+      "id": "aud_1796403434640",
+      "actor": "ShopManager",
+      "action": "SYNC_PRODUCTS_CATALOG",
+      "entity": "7 SKUs",
+      "timestamp": "2026-12-04T16:57:14.640Z",
+      "result": "success",
+      "detail": "Đã đồng bộ danh mục Storefront (0 sản phẩm đang mở bán)"
+    },
+    {
+      "id": "aud_1796403434113",
+      "actor": "ShopManager",
+      "action": "SYNC_PRODUCTS_CATALOG",
+      "entity": "7 SKUs",
+      "timestamp": "2026-12-04T16:57:14.113Z",
+      "result": "success",
+      "detail": "Đã đồng bộ danh mục Storefront (1 sản phẩm đang mở bán)"
+    },
+    {
+      "id": "aud_1796403432661",
+      "actor": "ShopManager",
+      "action": "SYNC_PRODUCTS_CATALOG",
+      "entity": "7 SKUs",
+      "timestamp": "2026-12-04T16:57:12.661Z",
+      "result": "success",
+      "detail": "Đã đồng bộ danh mục Storefront (2 sản phẩm đang mở bán)"
+    },
+    {
+      "id": "aud_1796403432069",
+      "actor": "ShopManager",
+      "action": "SYNC_PRODUCTS_CATALOG",
+      "entity": "7 SKUs",
+      "timestamp": "2026-12-04T16:57:12.069Z",
+      "result": "success",
+      "detail": "Đã đồng bộ danh mục Storefront (3 sản phẩm đang mở bán)"
+    },
+    {
+      "id": "aud_1796403431618",
+      "actor": "ShopManager",
+      "action": "SYNC_PRODUCTS_CATALOG",
+      "entity": "7 SKUs",
+      "timestamp": "2026-12-04T16:57:11.618Z",
+      "result": "success",
+      "detail": "Đã đồng bộ danh mục Storefront (4 sản phẩm đang mở bán)"
+    },
+    {
+      "id": "aud_1796403431109",
+      "actor": "ShopManager",
+      "action": "SYNC_PRODUCTS_CATALOG",
+      "entity": "7 SKUs",
+      "timestamp": "2026-12-04T16:57:11.109Z",
+      "result": "success",
+      "detail": "Đã đồng bộ danh mục Storefront (5 sản phẩm đang mở bán)"
+    },
+    {
+      "id": "aud_1796403430128",
+      "actor": "ShopManager",
+      "action": "SYNC_PRODUCTS_CATALOG",
+      "entity": "7 SKUs",
+      "timestamp": "2026-12-04T16:57:10.128Z",
+      "result": "success",
+      "detail": "Đã đồng bộ danh mục Storefront (6 sản phẩm đang mở bán)"
+    },
+    {
+      "id": "aud_1796372528294",
+      "actor": "ShopManager",
+      "action": "SYNC_PRODUCTS_CATALOG",
+      "entity": "6 SKUs",
+      "timestamp": "2026-12-04T08:22:08.294Z",
+      "result": "success",
+      "detail": "Đã đồng bộ danh mục Storefront (6 sản phẩm đang mở bán)"
+    },
+    {
+      "id": "aud_1796372528280",
+      "actor": "ShopManager",
+      "action": "SYNC_PRODUCTS_CATALOG",
+      "entity": "6 SKUs",
+      "timestamp": "2026-12-04T08:22:08.280Z",
+      "result": "success",
+      "detail": "Đã đồng bộ danh mục Storefront (5 sản phẩm đang mở bán)"
+    },
+    {
+      "id": "audit-init",
+      "actor": "System",
+      "action": "INIT_UNIFIED_STORE",
+      "entity": "StoreCatalog",
+      "timestamp": "2026-12-04T08:22:08.232Z",
+      "result": "success",
+      "detail": "Khởi tạo nguồn dữ liệu trung tâm cho Storefront & SMART SHOP"
+    },
+    {
+      "id": "audit-seed-backbone-2027-v2",
+      "actor": "System",
+      "action": "SEED_BACKBONE_SKUS",
+      "entity": "StoreCatalog",
+      "timestamp": "2026-12-04T08:22:08.280Z",
+      "result": "success",
+      "detail": "Đồng bộ 0 mã Xương sống mới vào danh mục trung tâm"
+    }
+  ],
+  "analytics": {
+    "pageViews": 2,
+    "productViews": 2,
+    "addToCartCount": 0,
+    "checkoutStartedCount": 0,
+    "ordersCompletedCount": 0,
+    "lastUpdatedAt": "2026-12-05T08:09:26.157Z"
+  }
+}
